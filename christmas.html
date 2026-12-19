@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <title>Frohe Weihnachten!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #050608;
+      --panel: #10131b;
+      --line: #30394c;
+      --white: #f5f2df;
+      --muted: #9da8bd;
+      --mint: #74f2c4;
+      --pink: #ff7ca8;
+      --blue: #70a9ff;
+      --yellow: #ffe67b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      overflow-x: hidden;
+      background: var(--night);
+      color: var(--white);
+      font-family: "Courier New", monospace;
+      image-rendering: pixelated;
+    }
+    .screen {
+      width: min(100%, 760px);
+      text-align: center;
+    }
+    .pixel-title, .pixel-subtitle, button, label, .hint {
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      text-shadow: 2px 2px 0 #252a38;
+    }
+    .pixel-title {
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font-size: clamp(24px, 6vw, 42px);
+      line-height: 1.25;
+      text-shadow: 3px 3px 0 #85504f;
+    }
+    .pixel-subtitle {
+      max-width: 630px;
+      margin: 0 auto 20px;
+      color: var(--mint);
+      font-size: clamp(12px, 2.8vw, 17px);
+      line-height: 1.8;
+    }
+    .scene {
+      position: relative;
+      margin: 0 auto 18px;
+      width: min(100%, 600px);
+      border: 4px solid var(--line);
+      background: #0a0d14;
+      box-shadow: 7px 7px 0 #020304;
+    }
+    .scene::before, .scene::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--blue);
+      box-shadow: 48px 23px 0 var(--pink), 102px 9px 0 var(--yellow), 426px 15px 0 var(--mint), 500px 44px 0 var(--blue);
+      opacity: .8;
+    }
+    .scene::before { left: 8%; top: 12%; }
+    .scene::after { left: 27%; top: 34%; transform: scale(.65); }
+    svg { display: block; width: 100%; height: auto; overflow: hidden; }
+    .jumping { transform-box: fill-box; transform-origin: center bottom; animation: jump 1.05s steps(6, end) infinite; }
+    .trampoline { animation: bounce 1.05s steps(4, end) infinite; transform-box: fill-box; transform-origin: center; }
+    .spark { animation: twinkle 1s steps(2, end) infinite alternate; }
+    @keyframes jump {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      20% { transform: translateY(12px) scaleY(.88); }
+      55% { transform: translateY(-76px) scaleY(1); }
+      75% { transform: translateY(-32px) scaleY(1); }
+    }
+    @keyframes bounce { 0%, 100% { transform: scaleX(1); } 20% { transform: scaleX(.86); } 55% { transform: scaleX(1.06); } }
+    @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+    .gate {
+      width: min(100%, 390px);
+      margin: 0 auto;
+      padding: 16px;
+      border: 3px solid var(--line);
+      background: var(--panel);
+    }
+    label { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 3px solid #49546c;
+      border-radius: 0;
+      background: #050608;
+      color: var(--white);
+      font: 700 15px "Courier New", monospace;
+      outline: none;
+    }
+    input:focus { border-color: var(--mint); }
+    button {
+      padding: 10px 13px;
+      border: 3px solid var(--mint);
+      border-radius: 0;
+      background: var(--mint);
+      color: #07110e;
+      cursor: pointer;
+      font-size: 12px;
+      text-shadow: none;
+    }
+    button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    button:active { transform: translateY(1px); }
+    .hint { min-height: 1.4em; margin: 10px 0 0; color: var(--pink); font-size: 10px; }
+    .hint.success { color: var(--mint); }
+    .hidden { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 3s !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+
+
+    <section class="scene hidden" id="scene" aria-label="Eine Stick-Figur springt auf einem Trampolin">
+    <h1 class="pixel-title">Frohe Weihnachten</h1>
+    <p class="pixel-subtitle">Ein Ausflug ins Jumphouse &lt;3</p>
+      <svg viewBox="0 0 600 300" role="img" aria-labelledby="scene-title">
+        <title id="scene-title">Pixelige Stick-Figur auf einem Trampolin</title>
+        <rect width="600" height="300" fill="#0a0d14"/>
+        <g class="spark" fill="#ffe67b"><rect x="99" y="72" width="7" height="7"/><rect x="488" y="88" width="6" height="6"/></g>
+        <g class="spark" fill="#ff7ca8"><rect x="166" y="110" width="6" height="6"/><rect x="414" y="57" width="7" height="7"/></g>
+        <path d="M0 238H600" stroke="#283248" stroke-width="4" stroke-dasharray="8 8"/>
+        <g class="trampoline">
+          <path d="M196 214 Q300 241 404 214" fill="none" stroke="#70a9ff" stroke-width="8" stroke-linecap="square"/>
+          <path d="M220 224L207 263M380 224L393 263" stroke="#9da8bd" stroke-width="7"/>
+          <path d="M185 265H415" stroke="#ff7ca8" stroke-width="8"/>
+        </g>
+        <g class="jumping" shape-rendering="crispEdges" stroke="#f5f2df" stroke-width="8" stroke-linecap="square" fill="none">
+          <circle cx="300" cy="111" r="16" fill="#ffe67b" stroke="#ffe67b"/>
+          <path d="M300 132V173M300 145L272 160M300 145L328 158M300 173L280 197M300 173L320 197"/>
+          <rect x="295" y="108" width="5" height="5" fill="#111722" stroke="none"/>
+          <rect x="306" y="108" width="5" height="5" fill="#111722" stroke="none"/>
+        </g>
+        <rect x="20" y="20" width="8" height="8" fill="#74f2c4"/><rect x="572" y="262" width="8" height="8" fill="#70a9ff"/>
+      </svg>
+    </section>
+
+    <form class="gate" id="password-form">
+      <label for="password">Passwort eingeben</label>
+      <div class="controls">
+        <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="off" required>
+        <button type="submit">Los!</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">Tipp: Ein fliegendes Nachttier 🦇</p>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('password-form');
+    const field = document.getElementById('password');
+    const hint = document.getElementById('hint');
+    const scene = document.getElementById('scene');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (field.value.trim().toLocaleLowerCase('de-DE') === 'fledermaus') {
+        scene.classList.remove('hidden');
+        form.classList.add('hidden');
+        field.blur();
+      } else {
+        scene.classList.add('hidden');
+        hint.textContent = 'Hmm, das war nicht das richtige Passwort.';
+        hint.classList.remove('success');
+        field.select();
+      }
+    });
+  </script>
+</body>
+</html>
